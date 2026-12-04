@@ -22,7 +22,7 @@ const menu=document.querySelector('.menu'),nav=$('navlinks');menu.onclick=()=>{c
 
 const form = $('availability'), arrival = $('arrival'), departure = $('departure');
 function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const MIN_STAY_NIGHTS=4;
+const MIN_STAY_NIGHTS=5;
 function nextDate(value){const [y,m,d]=value.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+MIN_STAY_NIGHTS)).toISOString().slice(0,10)}
 function nightsBetween(start,end){return Math.round((Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000)}
 arrival.min=localDate(new Date());
@@ -30,9 +30,9 @@ departure.min=nextDate(arrival.min);
 function syncDates(){
   departure.min=nextDate(arrival.value || arrival.min);
   const invalid=Boolean(arrival.value && departure.value && departure.value<departure.min);
-  departure.setCustomValidity(invalid?'La estadía mínima es de 5 días / 4 noches. Selecciona una salida al menos cuatro noches después.':'');
+  departure.setCustomValidity(invalid?'La estadía mínima es de 6 días / 5 noches. Selecciona una salida al menos cinco noches después.':'');
   const duration=$('stay-duration');
-  if(duration){const n=arrival.value&&departure.value?nightsBetween(arrival.value,departure.value):null;duration.textContent=n===null?'Mínimo 4 noches.':n<MIN_STAY_NIGHTS?'La estadía debe ser de al menos 4 noches.':(n+1)+' días / '+n+' noches seleccionadas.';duration.style.color=invalid?'#b31f23':'#007e89';}
+  if(duration){const n=arrival.value&&departure.value?nightsBetween(arrival.value,departure.value):null;duration.textContent=n===null?'Mínimo 5 noches.':n<MIN_STAY_NIGHTS?'La estadía debe ser de al menos 5 noches.':(n+1)+' días / '+n+' noches seleccionadas.';duration.style.color=invalid?'#b31f23':'#007e89';}
 }
 arrival.addEventListener('input',syncDates);
 departure.addEventListener('input',syncDates);
